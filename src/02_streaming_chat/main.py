@@ -11,7 +11,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     agent = client.as_agent(name="stream_agent", instructions="Stream short chunks.")
     async for event in agent.run_stream("Count from 1 to 5 with commas."):
         chunk = getattr(event, "text", None) or str(event)

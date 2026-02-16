@@ -27,6 +27,10 @@ This project reads `.env` (via `python-dotenv`) and supports standard env vars:
 - `OPENAI_CHAT_MODEL_ID`
 - `OPENAI_RESPONSES_MODEL_ID`
 - `OPENAI_ASSISTANTS_MODEL_ID`
+- `OPENAI_BASE_URL` (optional, for OpenAI-compatible gateways/proxies)
+- `OPENAI_CHAT_BASE_URL` (optional override for chat client)
+- `OPENAI_RESPONSES_BASE_URL` (optional override for responses client)
+- `OPENAI_ASSISTANTS_BASE_URL` (optional override for assistants client)
 
 Backward-compatible model fallbacks are implemented:
 
@@ -101,4 +105,5 @@ print(resp.choices[0].message.content)
 - If imports fail, ensure prerelease AF packages are available and run `uv sync` again.
 - If a capability is not exposed in your installed package version, the example prints a safe "Not supported" message.
 - Use `uv run pytest` to validate imports.
+- `pip-system-certs` is included to improve TLS trust-chain behavior in enterprise/system-certificate environments.
 - Use `uv run ruff check .` and `uv run ruff format .` for lint/format.

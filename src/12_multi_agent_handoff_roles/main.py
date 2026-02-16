@@ -11,7 +11,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     writer = client.as_agent(name="writer", instructions="Draft 3 lines.")
     critic = client.as_agent(name="critic", instructions="Give 2 critiques.")
     checker = client.as_agent(name="fact_checker", instructions="Flag unverifiable claims.")

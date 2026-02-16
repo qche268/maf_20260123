@@ -26,7 +26,7 @@ async def run() -> None:
     memory = MemoryStore()
     cid = "demo-1"
     memory.put(cid, "favorite_color", "blue")
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     agent = client.as_agent(name="memory_agent", instructions="Use supplied memory context.")
     prompt = f"User favorite color is {memory.get(cid, 'favorite_color')}. Suggest a logo palette."
     print(await agent.run(prompt))

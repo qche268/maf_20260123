@@ -27,7 +27,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     agent = client.as_agent(name="retry_agent", instructions="Be robust.")
     print(await call_with_retry(agent, "Give one resilience tip."))
 

@@ -13,7 +13,7 @@ async def run() -> None:
     from agent_framework.declarative import load_entities_from_yaml
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     base = Path(__file__).parent
     entities = load_entities_from_yaml([base / "agent.yaml", base / "workflow.yaml"], client=client)
     workflow = entities["yaml_workflow"]

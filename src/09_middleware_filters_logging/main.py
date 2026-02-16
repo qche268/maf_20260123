@@ -14,7 +14,7 @@ async def run() -> None:
     from agent_framework.openai import OpenAIChatClient
 
     cid = new_correlation_id()
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     agent = client.as_agent(name="log_agent", instructions="Answer with one paragraph.")
     with span("model_call", cid):
         result = await agent.run("Explain middleware in agent systems.")

@@ -37,7 +37,7 @@ async def run() -> None:
     from agent_framework.openai import OpenAIResponsesClient
 
     router = ToolRouter(tools={"echo": echo_tool, "secret": secret_tool}, denylist={"secret"})
-    client = OpenAIResponsesClient(api_key=cfg.api_key, model=cfg.responses_model)
+    client = OpenAIResponsesClient(**cfg.responses_client_kwargs())
     agent = client.as_agent(name="router_agent", instructions="Route tool calls via policy.")
     query = "Use echo on 'hello', then try secret and explain refusal."
     result = await agent.run(query, context={"tool_router": router})

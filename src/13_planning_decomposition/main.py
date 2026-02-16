@@ -11,7 +11,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     planner = client.as_agent(name="planner", instructions="Return 3 numbered steps.")
     executor = client.as_agent(name="executor", instructions="Execute one step succinctly.")
     finalizer = client.as_agent(name="finalizer", instructions="Summarize outcomes.")

@@ -11,7 +11,7 @@ async def run_builder(builder: str) -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     from agent_framework.orchestrations import (
         ConcurrentBuilder,
         GroupChatBuilder,

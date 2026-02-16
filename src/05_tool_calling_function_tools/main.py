@@ -30,7 +30,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIResponsesClient
 
-    client = OpenAIResponsesClient(api_key=cfg.api_key, model=cfg.responses_model)
+    client = OpenAIResponsesClient(**cfg.responses_client_kwargs())
     agent = client.as_agent(
         name="tools_agent",
         instructions="Use tools when useful.",

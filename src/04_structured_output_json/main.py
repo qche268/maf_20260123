@@ -18,7 +18,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     agent = client.as_agent(name="json_agent", instructions="Return JSON only.")
     text = await agent.run("Create JSON with goal, steps[], risk for shipping a demo.")
     try:

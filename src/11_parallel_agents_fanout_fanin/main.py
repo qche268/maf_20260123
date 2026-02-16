@@ -11,7 +11,7 @@ async def run() -> None:
     cfg = load_environment()
     from agent_framework.openai import OpenAIChatClient
 
-    client = OpenAIChatClient(api_key=cfg.api_key, model=cfg.chat_model)
+    client = OpenAIChatClient(**cfg.chat_client_kwargs())
     prompts = [
         "Give one security concern for LLM apps.",
         "Give one UX concern for LLM apps.",
