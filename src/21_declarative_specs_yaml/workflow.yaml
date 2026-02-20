@@ -1,0 +1,5 @@
+kind: workflow
+name: yaml_workflow
+steps:
+  - agent: yaml_chat_agent
+    prompt: "Summarize why declarative configs are useful."

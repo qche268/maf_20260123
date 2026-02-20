@@ -1,0 +1,45 @@
+[project]
+name = "maf-openai-examples"
+version = "0.1.0"
+description = "Comprehensive Microsoft Agent Framework examples using OpenAI provider clients"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "agent-framework --pre",
+  "agent-framework-devui --pre",
+  "agent-framework-orchestrations --pre",
+  "agent-framework-declarative --pre",
+  "openai>=1.0.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.7.0",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "pip-system-certs>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.8.0",
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+maf-examples = "maf_examples.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maf_examples", "src/_shared", "src/01_hello_chat_agent", "src/02_streaming_chat", "src/03_system_and_developer_messages", "src/04_structured_output_json", "src/05_tool_calling_function_tools", "src/06_custom_tool_router", "src/07_multi_turn_threaded_conversation", "src/08_memory_and_state_minimal", "src/09_middleware_filters_logging", "src/10_error_handling_retries_timeouts", "src/11_parallel_agents_fanout_fanin", "src/12_multi_agent_handoff_roles", "src/13_planning_decomposition", "src/14_rag_file_search_hosted", "src/15_code_interpreter_hosted", "src/16_image_input_if_supported", "src/17_evals_smoke_tests", "src/18_cli_wrapper_typer", "src/19_devui_local_gallery", "src/20_orchestrations_builders", "src/21_declarative_specs_yaml", "src/22_ag_ui_bridge_optional", "src/23_a2a_remote_agent_client_optional"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

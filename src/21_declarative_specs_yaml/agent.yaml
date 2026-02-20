@@ -1,0 +1,6 @@
+kind: agent
+name: yaml_chat_agent
+provider: openai_chat
+model_env: OPENAI_CHAT_MODEL_ID
+instructions: |
+  You are a concise helper agent loaded from YAML.
